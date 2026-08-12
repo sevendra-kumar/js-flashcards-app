@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Properties Flashcards (100+ Deck)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="header">
+      <h1>JS Properties Flashcards</h1>
+      <p>Master 100+ essential JavaScript methods, properties, and web APIs</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="search-filter">
+        <input type="text" id="search-input" placeholder="Search property (e.g., slice, fetch, innerHTML)..." />
+        <select id="category-select">
+          <option value="All">All Categories (100+)</option>
+          <option value="Array">Array Methods & Properties</option>
+          <option value="String">String Methods & Properties</option>
+          <option value="Object">Object Methods</option>
+          <option value="DOM">DOM & Events</option>
+          <option value="Web API / Async">Web API & Async</option>
+          <option value="Math & Number">Math & Number</option>
+        </select>
+      </div>
+
+      <div class="action-buttons">
+        <button id="shuffle-btn" class="btn secondary-btn">🔀 Shuffle Deck</button>
+        <button id="mark-mastered-btn" class="btn outline-btn">⭐ Mark as Learned</button>
+      </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-section">
+      <div class="progress-text">
+        <span id="card-counter">Card 1 of 100</span>
+        <span id="mastered-counter">Learned: 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- 3D Flashcard Section -->
+    <div class="card-scene">
+      <div id="flashcard" class="flashcard">
+        <!-- Front Side -->
+        <div class="card-face card-front">
+          <span id="card-category" class="badge">Array</span>
+          <h2 id="card-title">.map()</h2>
+          <p class="flip-hint">Click or press <kbd>Space</kbd> to flip 🔄</p>
+        </div>
+
+        <!-- Back Side -->
+        <div class="card-face card-back">
+          <span class="back-label">DEFINITION</span>
+          <p id="card-definition">Creates a new array populated with the results of calling a provided function on every element in the calling array.</p>
+          
+          <span class="back-label">EXAMPLE CODE</span>
+          <pre><code id="card-example">const nums = [1, 2, 3];
+const doubled = nums.map(x => x * 2); 
+// [2, 4, 6]</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="nav-controls">
+      <button id="prev-btn" class="btn nav-btn">← Previous</button>
+      <button id="flip-btn" class="btn primary-btn">Flip Card</button>
+      <button id="next-btn" class="btn nav-btn">Next →</button>
+    </div>
+
+    <div class="keyboard-shortcuts">
+      <span>Shortcuts: <kbd>←</kbd> Prev | <kbd>→</kbd> Next | <kbd>Space</kbd> Flip</span>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
