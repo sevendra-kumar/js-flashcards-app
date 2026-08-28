@@ -18,6 +18,7 @@
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -27,7 +28,8 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 20px;
+  min-height: 100dvh; /* Better mobile viewport height handling */
+  padding: 12px;
 }
 
 .app-container {
@@ -35,7 +37,7 @@ body {
   max-width: 650px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 /* Header */
@@ -43,47 +45,57 @@ body {
   text-align: center;
 }
 .header h1 {
-  font-size: 1.8rem;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
   color: var(--text-main);
 }
 .header p {
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 2.5vw, 0.95rem);
   color: var(--text-sub);
+  margin-top: 4px;
 }
 
 /* Controls */
 .controls-bar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .search-filter {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .search-filter input, .search-filter select {
-  padding: 10px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 0.9rem;
   outline: none;
   background-color: #fff;
+  width: 100%;
 }
 
-.search-filter input {
-  flex: 2;
-}
-
-.search-filter select {
-  flex: 1;
+@media (min-width: 480px) {
+  .search-filter {
+    flex-wrap: nowrap;
+  }
+  .search-filter input {
+    flex: 2;
+  }
+  .search-filter select {
+    flex: 1;
+  }
 }
 
 .action-buttons {
   display: flex;
-  gap: 10px;
-  justify-content: space-between;
+  gap: 8px;
+}
+
+.action-buttons .btn {
+  flex: 1;
 }
 
 /* Progress Section */
@@ -96,14 +108,14 @@ body {
 .progress-text {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-sub);
   font-weight: 600;
 }
 
 .progress-bar-bg {
   width: 100%;
-  height: 8px;
+  height: 6px;
   background-color: var(--border);
   border-radius: 4px;
   overflow: hidden;
@@ -120,6 +132,7 @@ body {
 .card-scene {
   perspective: 1000px;
   width: 100%;
+  min-height: 280px;
   height: 320px;
 }
 
@@ -141,11 +154,12 @@ body {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: 16px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  padding: 24px;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06);
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -155,26 +169,28 @@ body {
 
 /* Front Styling */
 .card-front h2 {
-  font-size: 2.2rem;
+  font-size: clamp(1.2rem, 5vw, 2rem);
   font-family: monospace;
   color: var(--primary);
-  margin: 15px 0;
+  margin: 14px 0;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .badge {
   background-color: var(--badge-bg);
   color: var(--badge-text);
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .flip-hint {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-sub);
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 /* Back Styling */
@@ -183,20 +199,21 @@ body {
   align-items: flex-start;
   text-align: left;
   overflow-y: auto;
+  justify-content: flex-start;
+  gap: 6px;
 }
 
 .back-label {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--text-sub);
   letter-spacing: 0.05em;
-  margin-top: 8px;
-  margin-bottom: 4px;
+  margin-top: 4px;
 }
 
 #card-definition {
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  line-height: 1.45;
   color: var(--text-main);
 }
 
@@ -204,22 +221,26 @@ pre {
   background-color: var(--code-bg);
   color: var(--code-text);
   width: 100%;
-  padding: 12px;
+  padding: 10px;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: clamp(0.75rem, 2.2vw, 0.85rem);
   overflow-x: auto;
   font-family: monospace;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
 /* Buttons */
 .btn {
-  padding: 10px 18px;
+  padding: 10px 14px;
   border-radius: 8px;
   border: none;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  touch-action: manipulation;
 }
 
 .primary-btn { background-color: var(--primary); color: white; }
@@ -235,22 +256,29 @@ pre {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nav-btn { flex: 1; background-color: var(--border); }
 .nav-btn:hover { background-color: #cbd5e1; }
+#flip-btn { flex: 1.4; }
 
 kbd {
   background: var(--border);
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-family: monospace;
 }
 
 .keyboard-shortcuts {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-sub);
+}
+
+@media (max-width: 600px) {
+  .keyboard-shortcuts {
+    display: none; /* Hide keyboard shortcut text on touch/mobile devices */
+  }
 }
